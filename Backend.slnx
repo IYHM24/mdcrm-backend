@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Bussiness/">
+    <Project Path="Bussiness/Bussiness/Bussiness.csproj" />
+    <Project Path="EntityF/EntityF.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Models/Models.csproj" />
+  </Folder>
+  <Folder Name="/Web/">
+    <Project Path="Backend/Backend.csproj" />
+  </Folder>
+</Solution>

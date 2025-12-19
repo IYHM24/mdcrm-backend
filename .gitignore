@@ -1,0 +1,94 @@
+# Visual Studio 2026 / .NET 10 gitignore
+# Generated for a Visual Studio solution and .NET 10 projects
+
+## Build artifacts
+/bin/
+/obj/
+/out/
+
+## Visual Studio temporary files, build results, and
+## user-specific files
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.sln.docstates
+.vs/
+
+## Rider
+.idea/
+*.sln.iml
+
+## Visual Studio Code
+.vscode/
+
+## NuGet
+*.nupkg
+packages/
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Dotnet Tools
+.dotnet_tool_state.json
+.dotnet/tools/
+
+## ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+## Publish output
+/publish/
+**/publish/
+
+## Entity Framework
+*.db
+*.db-shm
+*.db-wal
+
+## Local appsettings files (may contain secrets)
+appsettings.*.Development.json
+appsettings.*.Local.json
+
+## User secrets
+secrets.json
+
+## Logs
+*.log
+logs/
+
+## OS generated files
+Thumbs.db
+desktop.ini
+ehthumbs.db
+Icon
+.DS_Store
+
+## Test result files
+TestResults/
+*.trx
+*.coverage
+
+## Rider / ReSharper caches
+_ReSharper*/
+*.DotSettings.user
+
+## Azure DevOps related
+*.publishsettings
+
+## JetBrains Rider
+.idea/
+
+## Coverage and profiling
+*.coveragexml
+coverage/
+
+## Local database and migration artifacts
+*.sqlite
+*.sqlite3
+
+# Ignore build directories in project subfolders too
+**/bin/
+**/obj/
+
+## End of file
