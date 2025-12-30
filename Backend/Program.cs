@@ -9,6 +9,7 @@ using Backend.Data;
 using Backend.Middlewares;
 using Backend.Services;
 using Backend.Logging;
+using Backend.Filtros;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -54,7 +55,11 @@ else
 }
 
 // Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    // Agregar el filtro ResponseWrapper globalmente
+    options.Filters.Add<ResponseWrapper>();
+});
 
 // Configure OpenAPI (native .NET implementation)
 if (builder.Environment.IsDevelopment())
