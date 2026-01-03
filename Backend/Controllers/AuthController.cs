@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Models;
 using Backend.Services;
 using EntityF;
+using System.Diagnostics;
 
 namespace Backend.Controllers
 {
@@ -135,6 +136,7 @@ namespace Backend.Controllers
                             LastName = user.LastName ?? string.Empty,
                             DocumentNumber = user.DocumentNumber,
                             IsActive = user.IsActive,
+                            Avatar = user.Avatar,
                             CreatedAt = user.CreatedAt
                         },
                         Roles = roles.ToArray()

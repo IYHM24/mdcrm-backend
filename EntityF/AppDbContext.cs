@@ -39,10 +39,14 @@ namespace EntityF
             // Configuración de ApplicationUser
             modelBuilder.Entity<ApplicationUser>(u =>
             {
+                u.Property(p => p.Email).HasMaxLength(320);
                 u.Property(p => p.FirstName).HasMaxLength(200);
                 u.Property(p => p.LastName).HasMaxLength(200);
                 u.Property(p => p.DocumentNumber).HasMaxLength(20);
                 u.Property(p => p.CreatedAt).HasDefaultValueSql("NOW()");
+
+                // Índice único en Email
+                u.HasIndex(p => p.Email).IsUnique().HasDatabaseName("IX_Usuarios_Email_Unique");
             });
 
             // Configuración de ApplicationRole
@@ -50,6 +54,9 @@ namespace EntityF
             {
                 r.Property(p => p.Description).HasMaxLength(500);
                 r.Property(p => p.CreatedAt).HasDefaultValueSql("NOW()");
+
+                //Indice unico nombre
+                r.HasIndex(p => p.Name).IsUnique();
             });
 
             // Configuración de RefreshToken

@@ -14,9 +14,11 @@ namespace Models
         [MaxLength(20)]
         public string? DocumentNumber { get; set; }
         
-        public DateTime? CreatedAt { get; set; }
-        
+        public string? Avatar { get; set; }
+
         public bool IsActive { get; set; } = true;
+
+        public DateTime? CreatedAt { get; set; }
 
         // Relación con informes (si necesitas asociar usuarios con informes)
         public virtual ICollection<InformeModel>? Informes { get; set; }
@@ -24,6 +26,7 @@ namespace Models
         // Relación con tokens de refresh
         public virtual ICollection<RefreshToken>? RefreshTokens { get; set; }
     }
+
 
     public class ApplicationRole : IdentityRole<int>
     {

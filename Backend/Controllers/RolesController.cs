@@ -5,9 +5,9 @@ using Models;
 
 namespace Backend.Controllers
 {
+    [Authorize] // Requiere autenticación
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize] // Requiere autenticación
     public class RolesController : ControllerBase
     {
         private readonly RoleManager<ApplicationRole> _roleManager;

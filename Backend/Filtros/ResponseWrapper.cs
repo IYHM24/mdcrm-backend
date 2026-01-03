@@ -91,7 +91,7 @@ namespace Backend.Filtros
             var originalResult = context.Result;
             object? data = null;
             int statusCode = 200;
-            string? errorMessage = null;
+            //string? errorMessage = null;
 
             switch (originalResult)
             {
@@ -223,8 +223,8 @@ namespace Backend.Filtros
 
                 default:
                     // Para otros tipos de resultado con StatusCode
-                    var type = originalResult.GetType();
-                    var statusProperty = type.GetProperty("StatusCode");
+                    var type = originalResult?.GetType();
+                    var statusProperty = type?.GetProperty("StatusCode");
                     if (statusProperty != null)
                     {
                         statusCode = (int?)statusProperty.GetValue(originalResult) ?? 200;

@@ -93,7 +93,7 @@ namespace Backend.Logging
 
             if (context != null)
             {
-                meta["ipAddress"] = GetClientIP(context);
+                meta["ipAddress"] = GetClientIP(context)!;
                 meta["userAgent"] = context.Request.Headers["User-Agent"].FirstOrDefault() ?? "";
                 meta["path"] = context.Request.Path.Value ?? "";
                 meta["method"] = context.Request.Method;
