@@ -13,12 +13,24 @@ namespace EntityF
         {
         }
 
-        public DbSet<InformeModel> Informe => Set<InformeModel>();
+        public DbSet<ClienteModel> Clientes => Set<ClienteModel>();
+        public DbSet<InformeModel> Informes => Set<InformeModel>();
         public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<ClienteModel>(c =>
+            {
+                c.HasKey(p => p.Id);
+                c.Property(p => p.Id).ValueGeneratedOnAdd();
+                c.HasIndex(p => p.Identificacion).IsUnique().HasDatabaseName("IX_Clientes_Identificacion_Unique");
+                c.Property(p => p.Identificacion).HasMaxLength(15);
+                c.Property(p=> p.Correo).HasMaxLength(320);
+                c.Property(p=> p.Celular).HasMaxLength(10);
+                c.Property(p=> p.Celular_Alterno).HasMaxLength(10);
+            });
 
             // Configuración de la entidad InformeModel
             modelBuilder.Entity<InformeModel>(i =>
@@ -34,6 +46,12 @@ namespace EntityF
                  .WithMany(u => u.Informes)
                  .HasForeignKey(p => p.CreatedByUserId)
                  .OnDelete(DeleteBehavior.SetNull);
+
+                // Configurar relación con ClienteModel
+                i.HasOne(p => p.Client)           // Un informe tiene UN cliente
+                 .WithMany(c => c.Informes)       // Un cliente tiene MUCHOS informes
+                 .HasForeignKey(p => p.ClientId)  // La FK es ClientId
+                 .OnDelete(DeleteBehavior.Cascade); // Si se borra cliente, se borran sus informes
             });
 
             // Configuración de ApplicationUser

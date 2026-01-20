@@ -263,6 +263,63 @@ namespace EntityF.Migrations
                     b.ToTable("Usuarios", (string)null);
                 });
 
+            modelBuilder.Entity("Models.ClienteModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Celular")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("Celular_Alterno")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("Correo")
+                        .HasMaxLength(320)
+                        .HasColumnType("character varying(320)");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Identificacion")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Observacion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Tipo_Identificacion")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Identificacion")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Clientes_Identificacion_Unique");
+
+                    b.ToTable("Clientes");
+                });
+
             modelBuilder.Entity("Models.InformeModel", b =>
                 {
                     b.Property<int>("Id")
@@ -281,6 +338,9 @@ namespace EntityF.Migrations
 
                     b.Property<string>("Cifin")
                         .HasColumnType("text");
+
+                    b.Property<int?>("ClientId")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime?>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -310,9 +370,11 @@ namespace EntityF.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ClientId");
+
                     b.HasIndex("CreatedByUserId");
 
-                    b.ToTable("Informe");
+                    b.ToTable("Informes");
                 });
 
             modelBuilder.Entity("Models.RefreshToken", b =>
@@ -417,10 +479,17 @@ namespace EntityF.Migrations
 
             modelBuilder.Entity("Models.InformeModel", b =>
                 {
+                    b.HasOne("Models.ClienteModel", "Client")
+                        .WithMany("Informes")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("Models.ApplicationUser", "CreatedByUser")
                         .WithMany("Informes")
                         .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Client");
 
                     b.Navigation("CreatedByUser");
                 });
@@ -441,6 +510,11 @@ namespace EntityF.Migrations
                     b.Navigation("Informes");
 
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Models.ClienteModel", b =>
+                {
+                    b.Navigation("Informes");
                 });
 #pragma warning restore 612, 618
         }

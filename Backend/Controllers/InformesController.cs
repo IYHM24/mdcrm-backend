@@ -31,7 +31,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var informes = await _context.Informe
+                var informes = await _context.Informes
                     .Include(i => i.CreatedByUser)
                     .Select(i => new 
                     {
@@ -75,7 +75,7 @@ namespace Backend.Controllers
             {
                 var userId = GetCurrentUserId();
                 
-                var informes = await _context.Informe
+                var informes = await _context.Informes
                     .Where(i => i.CreatedByUserId == userId)
                     .Select(i => new 
                     {
@@ -110,7 +110,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var informe = await _context.Informe
+                var informe = await _context.Informes
                     .Include(i => i.CreatedByUser)
                     .FirstOrDefaultAsync(i => i.Id == id);
 
@@ -177,7 +177,7 @@ namespace Backend.Controllers
                     CreatedByUserId = currentUserId
                 };
 
-                _context.Informe.Add(informe);
+                _context.Informes.Add(informe);
                 await _context.SaveChangesAsync();
 
                 _logger.LogInformation("New informe created with ID {InformeId} by user {UserId}", informe.Id, currentUserId);
@@ -224,7 +224,7 @@ namespace Backend.Controllers
         {
             try
             {
-                var informe = await _context.Informe.FindAsync(id);
+                var informe = await _context.Informes.FindAsync(id);
                 
                 if (informe == null)
                 {
@@ -273,14 +273,14 @@ namespace Backend.Controllers
         {
             try
             {
-                var informe = await _context.Informe.FindAsync(id);
+                var informe = await _context.Informes.FindAsync(id);
                 
                 if (informe == null)
                 {
                     return NotFound(new { message = "Informe no encontrado" });
                 }
 
-                _context.Informe.Remove(informe);
+                _context.Informes.Remove(informe);
                 await _context.SaveChangesAsync();
 
                 var currentUserId = GetCurrentUserId();
@@ -309,14 +309,14 @@ namespace Backend.Controllers
         {
             try
             {
-                var totalInformes = await _context.Informe.CountAsync();
-                var informesThisMonth = await _context.Informe
+                var totalInformes = await _context.Informes.CountAsync();
+                var informesThisMonth = await _context.Informes
                     .Where(i => i.CreatedAt.HasValue && 
                                i.CreatedAt.Value.Month == DateTime.Now.Month && 
                                i.CreatedAt.Value.Year == DateTime.Now.Year)
                     .CountAsync();
 
-                var informesByUser = await _context.Informe
+                var informesByUser = await _context.Informes
                     .Include(i => i.CreatedByUser)
                     .GroupBy(i => new { i.CreatedByUserId, i.CreatedByUser!.FirstName, i.CreatedByUser.LastName })
                     .Select(g => new 

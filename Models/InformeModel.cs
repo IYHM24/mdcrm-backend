@@ -15,7 +15,12 @@
         // Relación con usuario (quien creó o maneja el informe)
         public int? CreatedByUserId { get; set; }
         public virtual ApplicationUser? CreatedByUser { get; set; }
-        
+
+        // Relación con cliente (quien creó o maneja el informe)
+        public int? ClientId { get; set; }
+        public virtual ClienteModel? Client { get; set; }
+
+        // Timestamps
         public DateTime? CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
     }

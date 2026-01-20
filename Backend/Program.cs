@@ -28,30 +28,28 @@ builder.Services.AddWinstonLogger(options =>
     options.SuppressMicrosoftLogs = true; // Evitar duplicación en desarrollo
 });
 
-// Configurar el logging nativo de ASP.NET Core para que use niveles mínimos
+// Configurar el logging nativo de ASP.NET Core - SUPRIMIR TODO
 builder.Logging.ClearProviders();
 
 if (builder.Environment.IsDevelopment())
 {
-    // En desarrollo: Solo errores críticos de Microsoft, todo Winston
-    builder.Logging.SetMinimumLevel(LogLevel.Warning);
-    builder.Logging.AddConsole(options =>
-    {
-        options.LogToStandardErrorThreshold = LogLevel.Error;
-    });
+    // En desarrollo: SOLO Winston, sin logs de Microsoft/EF Core
+    builder.Logging.SetMinimumLevel(LogLevel.None); // Desactivar completamente
+    
+    // Filtros específicos para suprimir categorías ruidosas
+    builder.Logging.AddFilter("Microsoft", LogLevel.None);
+    builder.Logging.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.None);
+    builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.None);
+    builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.None);
+    builder.Logging.AddFilter("System", LogLevel.None);
 }
 else
 {
-    // En producción: Logs estructurados con Winston + Microsoft
-    builder.Logging.SetMinimumLevel(LogLevel.Information);
-    builder.Logging.AddJsonConsole();
-    
-    // Agregar Winston provider para capturar logs de Microsoft también
-    builder.Services.AddSingleton<ILoggerProvider>(provider =>
-    {
-        var options = provider.GetRequiredService<WinstonLoggerOptions>();
-        return new WinstonLoggerProvider(options, provider);
-    });
+    // En producción: Solo errores críticos
+    builder.Logging.SetMinimumLevel(LogLevel.Critical);
+    builder.Logging.AddFilter("Microsoft", LogLevel.Critical);
+    builder.Logging.AddFilter("Microsoft.EntityFrameworkCore", LogLevel.Critical);
+    builder.Logging.AddFilter("System", LogLevel.Critical);
 }
 
 // Add services to the container.
@@ -69,7 +67,19 @@ if (builder.Environment.IsDevelopment())
 
 // Register DbContext for PostgreSQL (connection string in appsettings.json)
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
+    
+    // Desactivar logging de comandos SQL en consola
+    options.EnableSensitiveDataLogging(false);
+    options.EnableDetailedErrors(false);
+    
+    // En desarrollo, solo log a Warning level (sin comandos SQL)
+    if (builder.Environment.IsDevelopment())
+    {
+        options.LogTo(message => { }, LogLevel.Warning);
+    }
+});
 
 // Configure Identity
 builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options =>

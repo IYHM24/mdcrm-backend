@@ -89,6 +89,7 @@ namespace Backend.Controllers
             try
             {
                 var user = await _userManager.FindByEmailAsync(model.Email);
+
                 if (user == null || !user.IsActive)
                 {
                     return Unauthorized(new { message = "Credenciales incorrectas" });
@@ -136,8 +137,8 @@ namespace Backend.Controllers
                             LastName = user.LastName ?? string.Empty,
                             DocumentNumber = user.DocumentNumber,
                             IsActive = user.IsActive,
-                            Avatar = user.Avatar,
-                            CreatedAt = user.CreatedAt
+                            CreatedAt = user.CreatedAt,
+                            Avatar = user.Avatar
                         },
                         Roles = roles.ToArray()
                     });
